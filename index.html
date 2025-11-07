@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothify Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Clothify</h1>
+    <nav id="main-nav">
+        <a href="#" onclick="showHomePage()">Home</a>
+        <a href="#" onclick="showCategory('women')">Women</a>
+        <a href="#" onclick="showCategory('men')">Men</a>
+        <a href="#" onclick="showCategory('kids')">Kids</a>
+        <a href="#" onclick="showCategory('shoes')">Shoes</a>
+        <a href="#" onclick="showCategory('accessories')">Accessories</a>
+    </nav>
+    <div class="icons">
+        <span onclick="togglePopup('wishlist')">❤</span>
+        <span onclick="togglePopup('cart')">🛒</span>
+    </div>
+</header>
+
+<div class="hero">
+    Trendy Fashion for Everyone
+</div>
+
+<main id="main-content">
+    <section id="featured">
+        <h2>Explore Our Collection</h2>
+        <div id="featured-products" class="grid"></div>
+    </section>
+
+    <section id="women" class="category-section">
+        <h2>Women Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('women','Dresses')">Dresses</button>
+            <button onclick="showSubcat('women','Kurtis')">Kurtis</button>
+            <button onclick="showSubcat('women','Jeans')">Jeans</button>
+            <button onclick="showSubcat('women','Skirts')">Skirts</button>
+            <button onclick="showSubcat('women','Tops')">Tops</button>
+        </div>
+        <div id="women-products" class="grid"></div>
+    </section>
+
+    <section id="men" class="category-section">
+        <h2>Men Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('men','Shirts')">Shirts</button>
+            <button onclick="showSubcat('men','Jeans')">Jeans</button>
+            <button onclick="showSubcat('men','Tshirts')">T-Shirts</button>
+            <button onclick="showSubcat('men','Jackets')">Jackets</button>
+        </div>
+        <div id="men-products" class="grid"></div>
+    </section>
+
+    <section id="kids" class="category-section">
+        <h2>Kids Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('kids','Boys Clothing')">Boys Clothing</button>
+            <button onclick="showSubcat('kids','Girls Clothing')">Girls Clothing</button>
+        </div>
+        <div id="kids-products" class="grid"></div>
+    </section>
+
+    <section id="shoes" class="category-section">
+        <h2>Shoes Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('shoes','Heels')">Women Heels</button>
+            <button onclick="showSubcat('shoes','Sneakers')">Sneakers</button>
+            <button onclick="showSubcat('shoes','Mens Shoes')">Men's Shoes</button>
+        </div>
+        <div id="shoes-products" class="grid"></div>
+    </section>
+
+    <section id="accessories" class="category-section">
+        <h2>Accessories Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('accessories','Bracelets')">Bracelets</button>
+            <button onclick="showSubcat('accessories','Necklaces')">Necklaces</button>
+            <button onclick="showSubcat('accessories','Sunglasses')">Sunglasses</button>
+        </div>
+        <div id="accessories-products" class="grid"></div>
+    </section>
+</main>
+
+
+<div class="popup" id="imagePopup">
+    <button class="close-btn" onclick="togglePopup('imagePopup')">Close</button>
+    <img id="popupImg" src="" style="width:100%;border-radius:10px;">
+    <p id="popupName" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
+</div>
+
+<div class="popup" id="cart">
+    <button class="close-btn" onclick="togglePopup('cart')">Close</button>
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <p class="total" id="cartTotal"></p>
+    <button class="pay-btn" onclick="showPayment()">Proceed to Pay</button>
+    <div class="payment-methods" id="paymentMethods">
+        <h3>Select Payment Method</h3>
+        <button onclick="confirmPayment('UPI')">UPI</button>
+        <button onclick="confirmPayment('Cash on Delivery')">Cash on Delivery (COD) 💵</button>
+    </div>
+</div>
+
+<div class="popup" id="wishlist">
+    <button class="close-btn" onclick="togglePopup('wishlist')">Close</button>
+    <h2>Your Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+</div>
+
+<footer>© 2025 Clothify | Fashion for Everyone</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

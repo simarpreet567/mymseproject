@@ -1,0 +1,248 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* Header & Navigation */
+header {
+    background: #111;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header h1 {
+    color: #ff3f6c;
+    font-size: 24px;
+}
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+nav a:hover, nav a.active {
+    color: #ff3f6c;
+}
+.icons span {
+    cursor: pointer;
+    margin-left: 15px;
+    font-size: 18px;
+}
+
+/* Hero Section */
+.hero {
+    height: 250px;
+    background: url('https://images.unsplash.com/photo-1748761751254-2f53ebe9bd21?q=80&w=980&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+}
+
+/* Sections & Product Grid */
+section {
+    padding: 30px 20px;
+}
+.category-section {
+    display: none; /* Hide category sections by default */
+}
+section h2 {
+    margin-bottom: 20px;
+    color: #222;
+    font-size: 26px;
+    text-align: center;
+}
+.subcat-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.subcat-buttons button {
+    margin: 5px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #ff3f6c;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.subcat-buttons button:hover {
+    background: #e8325a;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* larger cards per row */
+    gap: 24px; /* more spacing between big cards */
+    margin-bottom: 40px;
+    justify-items: center;
+}
+
+
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px; /* bigger card size but not full width */
+}
+
+
+
+
+.card:hover {
+    transform: translateY(-5px);
+}
+.card img {
+    width: 100%;
+    height: 320px; /* noticeably larger image */
+    object-fit: contain; /* shows the full image */
+    border-radius: 10px;
+    background-color: #f8f8f8;
+    padding: 8px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+
+
+.card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+.price {
+    color: #ff3f6c;
+    font-weight: bold;
+    margin-bottom: auto; /* Pushes buttons to the bottom */
+}
+.btn {
+    padding: 7px 12px;
+    background: #ff3f6c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin: 8px 2px 0 2px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn:hover {
+    background: #e8325a;
+}
+
+/* Popups (Cart, Wishlist, etc.) */
+.popup {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 350px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: right 0.3s ease-in-out;
+    overflow-y: auto;
+    z-index: 10000;
+}
+.popup.active {
+    right: 0;
+}
+.popup h2 {
+    color: #ff3f6c;
+    margin-bottom: 12px;
+}
+.popup ul {
+    list-style: none;
+}
+.popup li {
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.close-btn {
+    background: #ff3f6c;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+.total {
+    margin-top: 12px;
+    font-weight: bold;
+}
+.pay-btn {
+    background: green;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+}
+.payment-methods {
+    display: none;
+    margin-top: 10px;
+}
+.payment-methods button {
+    background: #111;
+    color: white;
+    margin: 5px 0;
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media(max-width: 600px) {
+    .hero {
+        font-size: 24px;
+        height: 180px;
+    }
+    header h1 {
+        font-size: 20px;
+    }
+    nav a {
+        font-size: 14px;
+        margin: 0 5px;
+    }
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+}
